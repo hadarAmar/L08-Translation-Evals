@@ -1,0 +1,11 @@
+id,text,noise,level
+H01,t2,none,0.0
+H02,t1,char,0.4
+H03,t2,char,0.4
+H04,t2,word,0.2
+H05,t1,word,0.2
+H06,t3,word,0.2
+H07,t4,char,0.2
+H08,t3,char,0.4
+H09,t4,word,0.2
+H10,t1,none,0.0

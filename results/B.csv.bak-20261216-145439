@@ -1,0 +1,6 @@
+text,noise,level,cosine_sim,levenshtein_sim,judge_score,meaning_preserved,input_tokens,output_tokens,cost_usd,seconds
+t2,word,0.2,0.6131,0.5768,2,False,5595,1953,0.01146,33.59
+t2,none,0.0,0.9077,0.6178,4,True,5521,1431,0.011878,34.08
+t2,char,0.4,0.8245,0.5371,2,False,5630,3368,0.014113,39.82
+t1,word,0.2,0.9485,0.5299,4,False,5709,1678,0.013601,28.84
+t1,char,0.4,0.9266,0.6051,3,False,5865,2548,0.013014,32.85

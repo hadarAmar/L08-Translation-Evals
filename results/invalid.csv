@@ -1,0 +1,4 @@
+version,text,noise,level,cosine_sim,levenshtein_sim,judge_score,meaning_preserved,input_tokens,output_tokens,cost_usd,seconds,invalid_reason
+A,t3,none,0.0,0.1518,0.2669,2,False,4786,1254,0.009934,30.1,he step: meta/refusal text 'לתרגם' (model declined to translate); en step translated the refusal
+A,t3,char,0.4,0.6066,0.3859,2,False,6205,5138,0.015114,44.58,he step: meta text 'תרגום' (preamble before translation); en step: 'translat'
+B,t1,char,0.4,0.9266,0.6051,3,False,5865,2548,0.013014,32.85,en step: foreign script character '在' in English output
