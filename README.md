@@ -1,71 +1,76 @@
 # L08 – AI Agents Evaluation: Translation Loop
 
 ## Project Overview
-This project evaluates a multi-agent translation system using a round-trip translation pipeline:
+This project evaluates a multi-agent round-trip translation pipeline:
 
 **English → French → Hebrew → English**
 
-The objective is to measure how input noise affects translation quality and to compare two prompting strategies (Version A and Version B).
+The objective is to measure how input noise affects translation quality and compare two translator prompt strategies (Version A and Version B).
 
-## Architecture
-
-The system consists of:
-
-- **Translator Agents:** Three independent translation agents.
-- **Noise Injection:** Character-level and word-level noise.
-- **Evaluation Metrics:** Levenshtein Similarity and Cosine Similarity.
-- **Judge Agent:** Evaluates semantic preservation and factual consistency.
-- **Experiment Runner:** Automates translation experiments, logging and result collection.
+## System Architecture
+- Three independent translator agents.
+- Character-level and word-level noise injection.
+- Levenshtein and Cosine similarity metrics.
+- An independent Judge Agent.
+- Automated experiment execution, validation and logging.
 
 ## Experiment Design
-
-- 4 English test texts.
-- 5 noise conditions:
-  - No noise
-  - 20% character noise
-  - 40% character noise
-  - 20% word noise
-  - 40% word noise
+- Four English source texts.
+- Five noise conditions: none, 20% and 40% character noise, 20% and 40% word noise.
 - 20 attempted experiments per version.
-- Two prompt strategies: Version A and Version B.
+- Noise applied before the French translator only, using seed 42.
 
 ## Results
 
-| Metric | Version A | Version B |
+| Measure | Version A | Version B |
 |---|---:|---:|
-| Valid experiments | 13/20 | 14/20 |
-| Mean Judge Score (valid rows) | 3.00 | 3.00 |
+| Valid results | 13/20 | 14/20 |
+| Mean Judge Score | 3.00 | 3.00 |
 
-The paired A/B analysis included 12 matching experiments.
-
-No statistically significant improvement was found for Version B over Version A.
+The paired A/B analysis included 12 matching experiments. No statistically significant improvement was found for Version B.
 
 ## Human Evaluation
+10 Version A outputs were evaluated independently and compared against the Judge Agent and Cosine Similarity (threshold 0.85).
 
-10 outputs were independently labelled by a human evaluator and compared against:
-- The Judge Agent
-- Cosine Similarity (threshold: 0.85)
-
-The results are documented in the confusion matrices.
+See [Confusion Matrix](results/confusion.md).
 
 ## Project Structure
-
 - `.claude/agents/` – Agent definitions
 - `versions/` – Version A and B prompts
 - `texts/` – Test dataset
 - `noise.py` – Noise injection
 - `judge_tools.py` – Evaluation metrics
 - `run_loop.py` – Experiment orchestration
-- `plot.py` – Noise analysis visualization
-- `confusion.py` – Confusion matrix generation
-- `ab_test.py` – Paired permutation test
+- `plot.py` – Noise visualization
+- `confusion.py` – Confusion matrices
+- `ab_test.py` – Statistical testing
 - `runs/` – Experiment logs
-- `results/` – CSV files, reports and visualizations
+- `results/` – Data, reports and charts
 - `evals.md` – Final evaluation report
 
 ## Running the Project
 
-Install dependencies and run:
+Requirements: Python 3.10+, Claude Code CLI and uv.
 
+Preview:
 ```bash
-python3 run_loop.py --
+python3 run_loop.py --version A --dry-run
+```
+
+Run experiments (API costs may apply):
+```bash
+python3 run_loop.py --version A
+python3 run_loop.py --version B
+```
+
+Regenerate reports:
+```bash
+uv run plot.py --version A
+uv run confusion.py
+python3 ab_test.py
+```
+
+## Limitations
+Some experiments were refused or produced invalid outputs. Some required reruns before producing valid results. The A/B comparison contains 12 matched pairs, and human evaluation covers 10 Version A outputs only. Results should be interpreted cautiously.
+
+See [evals.md](evals.md) for the complete methodology, results, cost analysis and limitations.
